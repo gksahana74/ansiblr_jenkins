@@ -1,0 +1,25 @@
+---
+- hosts: workers
+  become: yes
+
+  tasks:
+
+  - name: Install Docker
+    apt:
+      name: docker.io
+      state: present
+      update_cache: yes
+
+  - name: Start Docker
+    service:
+      name: docker
+      state: started
+      enabled: yes
+
+  - name: Pull Docker Image
+    docker_container:
+      name: webapp
+      image: username/webapp:latest
+      state: started
+      ports:
+        - "8085:80"
